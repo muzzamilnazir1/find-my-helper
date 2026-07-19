@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "599515820313",
+    "firebase_url": "https://fyp-f452e-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "fyp-f452e",
+    "storage_bucket": "fyp-f452e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:599515820313:android:037aa383b10313f9f19588",
+        "android_client_info": {
+          "package_name": "com.example.fyp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "599515820313-athhk38vd693pp2lcc061b7d1rvg98v8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.fyp",
+            "certificate_hash": "bb0baaff3a2d30cca7f0d6282b1e3b533f607e79"
+          }
+        },
+        {
+          "client_id": "599515820313-7l9set2ljfvcektdo80gs7dc1b7ge3ib.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqDtv2O3FZ0pStGH-UFW9P1DXD8CZF21E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "599515820313-7l9set2ljfvcektdo80gs7dc1b7ge3ib.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

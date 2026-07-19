@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /helpers/{helperId} {
+      allow read:  if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == helperId;
+    }
+
+    match /users/{userId} {
+      allow read:  if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /bookings/{bookingId} {
+      allow read:   if request.auth != null &&
+                       (resource.data.userId  == request.auth.uid ||
+                        resource.data.helperId == request.auth.uid);
+      allow create: if request.auth != null &&
+                       request.resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null &&
+                       (resource.data.userId  == request.auth.uid ||
+                        resource.data.helperId == request.auth.uid);
+      allow delete: if false;
+    }
+
+    match /reviews/{reviewId} {
+      // Anyone logged in can read reviews (shown on helper profiles)
+      allow read:   if request.auth != null;
+      // Only the user who made the booking can create the review
+      // and only once (hasReview gate is enforced in the app + Cloud Function)
+      allow create: if request.auth != null &&
+                       request.resource.data.userId == request.auth.uid;
+      // Reviews are immutable once submitted
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    match /chats/{chatId} {
+      allow read, write: if request.auth != null &&
+                            request.auth.uid in resource.data.participants;
+
+      match /messages/{messageId} {
+        allow read:   if request.auth != null &&
+                         request.auth.uid in
+                           get(/databases/$(database)/documents/chats/$(chatId))
+                           .data.participants;
+        allow create: if request.auth != null &&
+                         request.resource.data.senderId == request.auth.uid;
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+  }
+}
